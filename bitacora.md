@@ -794,24 +794,20 @@ Se aplica el descuento una sola vez:
 
 $780.000 × 0,90 = $702.000
 
-**Cálculo incorrecto:**
+**Error común: descontar dentro de la recursión y volver a descontar al combinar.**
 
-Si se descuenta por separado en cada categoría:
+Aplicar el 10 % una sola vez a cada rama y luego sumar esos subtotales produciría el mismo resultado matemático, porque el descuento es lineal. El error ocurre cuando cada llamada recursiva devuelve su subtotal ya descontado y la categoría padre vuelve a aplicar el 10 % sobre la suma.
 
-- Esterilización: ($280.000 + $350.000) × 0,90 = $567.000
-- Limpieza dental: $150.000 × 0,90 = $135.000
+Por ejemplo, si `precioPaquete` aplica el descuento a las dos subcategorías de Cirugías:
 
-Total: $567.000 + $135.000 = $702.000.
+- Esterilización: ($280.000 + $350.000) × 0,90 = $567.000.
+- Limpieza dental: $150.000 × 0,90 = $135.000.
+- Suma recibida por Cirugías: $567.000 + $135.000 = $702.000.
+- Si Cirugías vuelve a descontar ese subtotal: $702.000 × 0,90 = **$631.800**.
 
-En este ejemplo particular da el mismo resultado porque las dos categorías reciben exactamente un descuento y no hay descuentos adicionales en niveles intermedios. Sin embargo, si también se aplica otro descuento al combinar las categorías, se estaría descontando dos veces.
+El resultado esperado es **$702.000**. Los $631.800 aplican un descuento efectivo del 19 % sobre $780.000 (primero 10 % en las ramas y luego 10 % sobre el total ya rebajado), no el único 10 % solicitado.
 
-Por ejemplo:
-
-$702.000 × 0,90 = $631.800
-
-Este resultado es incorrecto porque representa un descuento adicional.
-
-**Conclusión:** la función auxiliar debe encargarse únicamente de sumar los precios. La función principal debe aplicar el descuento una sola vez, cuando ya tenga el total completo.
+**Conclusión:** la función recursiva auxiliar debe sumar los precios sin descuentos. La función pública `precioPaquete()` aplica el 10 % una sola vez al total final.
 
 ## Conclusión
 
