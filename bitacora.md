@@ -595,11 +595,11 @@ Finalmente, se confirmó que deshacer y rehacer con las pilas vacías no genera 
 | Función | Caso base | Reducción | Combinación |
 |---|---|---|---|
 | `contarServicios()` | La categoría no tiene subcategorías. | Recorre las subcategorías y vuelve a llamar a la función. | Suma los servicios de todas las categorías. |
-| `listarCatalogo()` | La categoría no tiene más subcategorías. | Recorre cada subcategoría aumentando el nivel. | Muestra los nombres, servicios y precios organizados. |
+| `listarCatalogo()` | Una categoría sin subcategorías termina su recorrido al acabar sus servicios. | Recorre con `for...of` cada subcategoría y la visita con `nivel + 1`. | Imprime el nombre, sus servicios y precios con `"  ".repeat(nivel)`; las llamadas no devuelven un valor que haya que combinar. |
 | `profundidad()` | Si no hay subcategorías, devuelve 1. | Calcula la profundidad de cada subcategoría. | Selecciona el nivel más profundo y suma 1. |
 
 
-4. Traza de la pila de llamadas
+4. Traza de la pila de llamadas para `contarServicios(Cirugías)`
 
 
 Primero tenemos:
@@ -622,7 +622,7 @@ contarServicios(limpiezaDental);
 
 Esta devuelve 1 porque tiene un servicio.
 
-Finalmente suma los resultados:
+La pila se comporta así: la llamada a `Cirugías` queda pendiente mientras termina cada llamada hija. `Esterilización` devuelve 2; luego `Limpieza dental` devuelve 1. Al regresar a `Cirugías`, suma sus 0 servicios propios y ambos resultados:
 Cirugías = 0 + 2 + 1
 
 Resultado = 3
@@ -630,10 +630,13 @@ Resultado = 3
 Tabla :
 | Paso | Función ejecutada | Resultado |
 |---|---|---:|
-| 1 | `contarServicios(Cirugías)` | Espera los resultados |
-| 2 | `contarServicios(Esterilización)` | 2 |
-| 3 | `contarServicios(Limpieza dental)` | 1 |
-| 4 | Regresa a Cirugías y suma | 3 |
+| Paso | Pila (de abajo hacia arriba) | Acción/valor de retorno |
+|---|---|---|
+| 1 | `Cirugías` | Recorre sus dos subcategorías; queda esperando |
+| 2 | `Cirugías → Esterilización` | No tiene subcategorías; devuelve 2 |
+| 3 | `Cirugías` | Acumula el 2 y continúa con Limpieza dental |
+| 4 | `Cirugías → Limpieza dental` | No tiene subcategorías; devuelve 1 |
+| 5 | `Cirugías` | Combina 0 + 2 + 1 y devuelve 3 |
 
 
 5. Resultados esperados
